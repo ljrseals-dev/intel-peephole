@@ -1,0 +1,19 @@
+=== ISPC 1.32.0 (LLVM 23.1.2) SSE4.1-i8x16 Peephole Verification ===
+
+[Scalar Repro Case]
+  f(10, 19) buggy (pavgb) : 15 (expected 10 -> 10)
+  f(10, 19) fixed         : 10
+
+[Exhaustive 65,536 Byte Pairs]
+  Total pairs             : 65536
+  Buggy wrong pairs       : 65532 / 65536
+  Buggy matching pairs    : 4 (expected 4: (0,0),(0,2),(1,1),(2,0))
+  Buggy matches (a+b+1)/2 : 65536 / 65536
+  Fixed wrong pairs       : 0 / 65536
+  Magic-mul wrong pairs   : 0 / 65536
+
+[SIMD i8x16 & ATG4 FPC/STG Guard]
+  Guard rejects buggy vec : true
+  Guard accepts fixed vec : true
+
+ALL ASSERTIONS PASSED.

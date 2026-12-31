@@ -8,3 +8,4 @@ Reported: on ISPC 1.32.0, `--target=sse4.1-i8x16`, `(a + b + 1) / 3` computes `(
 - `src/sse41_peephole_verifier.cpp`: exhaustive model (`make test`)
 - `patch/isRoundedAvg.cpp`: proposed matcher, untested
 - `docs/NOTES.md`: patch notes
+- `original/`: the supplied prompt, proof, code, diff and expected output (the diff is illustrative and unverified)

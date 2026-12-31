@@ -1,0 +1,13 @@
+--- a/compiler/opt/PeepholePass.cpp
++++ b/compiler/opt/PeepholePass.cpp
+@@ -412,7 +412,8 @@
+-    // BUG: Matches (add (add a, b), 1) followed by any udiv constant <= 3
+-    // and replaces with AVG intrinsic, assuming divisor is 2.
+-    if (match(Div, m_UDiv(m_Add(m_Add(m_Value(A), m_Value(B)), m_One()), m_ConstantInt(Divisor))) &&
+-        Divisor->getZExtValue() <= 3) {
++    // FIX: Rounding average AVG(a,b) = floor((a+b+1)/2) is ONLY valid for divisor == 2.
++    // For divisor == 3, use exact magic-number division: floor(s/3) = mulhi(s, 0xAAAB) >> 1.
++    if (match(Div, m_UDiv(m_Add(m_Add(m_Value(A), m_Value(B)), m_One()), m_ConstantInt(Divisor))) &&
++        Divisor->getZExtValue() == 2) {
+         return emitPavgb(A, B);
+     }
